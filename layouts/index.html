@@ -1,0 +1,200 @@
+{{ define "main" }}
+
+<!-- ── HERO ───────────────────────────────────────── -->
+<section style="border-bottom: 0.5px solid var(--rule);">
+  <div class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">{{ .Site.Params.hero_eyebrow }}</p>
+      <svg class="hero-butterfly" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" fill="none">
+        <path d="M58 35 C50 20, 28 12, 18 22 C8 32, 20 48, 38 42 C48 38, 56 36, 58 35Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <path d="M58 35 C52 40, 34 52, 28 48 C22 44, 28 34, 40 36 C50 38, 56 36, 58 35Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <path d="M62 35 C70 20, 92 12, 102 22 C112 32, 100 48, 82 42 C72 38, 64 36, 62 35Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <path d="M62 35 C68 40, 86 52, 92 48 C98 44, 92 34, 80 36 C70 38, 64 36, 62 35Z" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+        <path d="M60 28 C59 30, 58.5 33, 59 35 C59.5 37, 60 40, 60 43" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.9"/>
+        <path d="M59.5 28 C57 22, 53 18, 50 15" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+        <path d="M60.5 28 C63 22, 67 18, 70 15" stroke="currentColor" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="50" cy="15" r="1.5" fill="currentColor" opacity="0.7"/>
+        <circle cx="70" cy="15" r="1.5" fill="currentColor" opacity="0.7"/>
+      </svg>
+      <h1 class="hero-headline">{{ .Site.Params.hero_headline_l1 | safeHTML }}<br><em>{{ .Site.Params.hero_headline_em }}</em></h1>
+      <p class="hero-sub">{{ .Site.Params.hero_sub }}</p>
+    </div>
+
+    <div class="hero-right">
+      <p class="hero-data-label">// scope + impact · 2022–present</p>
+      <svg viewBox="0 0 320 248" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+        <!-- ── SCOPE: PROJECT TIMELINE BARS ── -->
+        <rect x="24" y="28" width="216" height="14" fill="#2E5540" opacity="0.15" rx="1"/>
+        <rect x="24" y="28" width="216" height="14" fill="none" stroke="#2E5540" stroke-width="0.5" rx="1"/>
+        <text x="28" y="39" font-family="'IBM Plex Mono', monospace" font-size="6.5" fill="#2E5540" letter-spacing="0.03em">Amazon Last Mile · IN, UAE → NA</text>
+        <rect x="24" y="52" width="154" height="14" fill="#2E5540" opacity="0.1" rx="1"/>
+        <rect x="24" y="52" width="154" height="14" fill="none" stroke="#2E5540" stroke-width="0.5" rx="1"/>
+        <text x="28" y="63" font-family="'IBM Plex Mono', monospace" font-size="6.5" fill="#2E5540" letter-spacing="0.03em">Amazon Chime · PhoneTool</text>
+        <rect x="24" y="76" width="116" height="14" fill="#2E5540" opacity="0.08" rx="1"/>
+        <rect x="24" y="76" width="116" height="14" fill="none" stroke="#2E5540" stroke-width="0.5" rx="1"/>
+        <text x="28" y="87" font-family="'IBM Plex Mono', monospace" font-size="6.5" fill="#2E5540" letter-spacing="0.03em">Amazon Chime · Mobile a11y</text>
+        <rect x="101" y="100" width="195" height="14" fill="#8B5E3C" opacity="0.12" rx="1"/>
+        <rect x="101" y="100" width="195" height="14" fill="none" stroke="#8B5E3C" stroke-width="0.5" rx="1"/>
+        <text x="105" y="111" font-family="'IBM Plex Mono', monospace" font-size="6.5" fill="#8B5E3C" letter-spacing="0.03em">AWS · Frontline Workforce</text>
+        <!-- annotation callout -->
+        <line x1="240" y1="28" x2="270" y2="16" stroke="#D4CEC4" stroke-width="0.5"/>
+        <text x="272" y="15" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.04em">4+ countries</text>
+        <!-- ── TIME AXIS ── -->
+        <line x1="24" y1="130" x2="296" y2="130" stroke="#D4CEC4" stroke-width="0.5"/>
+        <line x1="24" y1="126" x2="24" y2="134" stroke="#D4CEC4" stroke-width="0.5"/>
+        <line x1="101" y1="126" x2="101" y2="134" stroke="#D4CEC4" stroke-width="0.5"/>
+        <line x1="178" y1="126" x2="178" y2="134" stroke="#D4CEC4" stroke-width="0.5"/>
+        <line x1="255" y1="126" x2="255" y2="134" stroke="#D4CEC4" stroke-width="0.5"/>
+        <line x1="296" y1="126" x2="296" y2="134" stroke="#8A8682" stroke-width="0.5"/>
+        <text x="20" y="146" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#8A8682" letter-spacing="0.05em">2022</text>
+        <text x="97" y="146" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#8A8682" letter-spacing="0.05em">2023</text>
+        <text x="174" y="146" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#8A8682" letter-spacing="0.05em">2024</text>
+        <text x="251" y="146" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#8A8682" letter-spacing="0.05em">2025</text>
+        <text x="281" y="146" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#2E5540" letter-spacing="0.05em">now</text>
+        <!-- ── DIVIDER RULE ── -->
+        <line x1="0" y1="162" x2="320" y2="162" stroke="#D4CEC4" stroke-width="0.5"/>
+        <!-- impact section label -->
+        <text x="8" y="174" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.1em">// IMPACT · SELECTED METRICS</text>
+        <!-- ── VERTICAL CELL DIVIDERS ── -->
+        <line x1="107" y1="162" x2="107" y2="248" stroke="#D4CEC4" stroke-width="0.5"/>
+        <line x1="214" y1="162" x2="214" y2="248" stroke="#D4CEC4" stroke-width="0.5"/>
+        <!-- ── CELL 1: 4+ COUNTRIES ── -->
+        <text x="8" y="210" font-family="'IBM Plex Mono', monospace" font-size="21" font-weight="500" fill="#1A1917" letter-spacing="-0.02em">4+</text>
+        <text x="8" y="224" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#2E5540" letter-spacing="0.08em">COUNTRIES</text>
+        <text x="8" y="236" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.02em">foundational UX</text>
+        <text x="8" y="245" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.02em">shipped globally</text>
+        <!-- ── CELL 2: 91% SATISFACTION ── -->
+        <text x="115" y="210" font-family="'IBM Plex Mono', monospace" font-size="21" font-weight="500" fill="#1A1917" letter-spacing="-0.02em">91%</text>
+        <text x="115" y="224" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#2E5540" letter-spacing="0.08em">SATISFACTION</text>
+        <text x="115" y="236" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.02em">Chime interaction</text>
+        <text x="115" y="245" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.02em">flows</text>
+        <!-- ── CELL 3: 1k+ REQUESTS ── -->
+        <text x="222" y="210" font-family="'IBM Plex Mono', monospace" font-size="21" font-weight="500" fill="#1A1917" letter-spacing="-0.02em">1k+</text>
+        <text x="222" y="224" font-family="'IBM Plex Mono', monospace" font-size="7" fill="#2E5540" letter-spacing="0.08em">REQUESTS</text>
+        <text x="222" y="236" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.02em">resolved, dark</text>
+        <text x="222" y="245" font-family="'IBM Plex Mono', monospace" font-size="6" fill="#8A8682" letter-spacing="0.02em">mode redesign</text>
+      </svg>
+      <p class="hero-scroll-hint">↓ Scroll to explore</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DAY JOB ─────────────────────────────────────── -->
+<section id="work">
+  <div class="section-header">
+    <div class="section-label"><span class="section-num-outline">01</span>Day job</div>
+    <div class="section-descriptor">Amazon, 2022–present</div>
+  </div>
+
+  <div class="day-job-intro">
+    <div class="day-job-text">
+      <p>I care about the metrics that don't make dashboards: <span class="text-highlight-a">cognitive load</span>, <span class="text-highlight-b">toggle tax</span>, <span class="text-highlight-c">the attention you earn</span> and the <span class="text-highlight-a">trust you keep</span>. These are the things that separate a product that genuinely helps from one that just ships on time.</p>
+    </div>
+    <div class="day-job-tags">
+      <p class="tags-label">What I measure</p>
+      <div class="tags">
+        {{ range .Site.Params.day_job_tags }}
+        <span class="tag">{{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Case study cards — pulled from content/projects/ -->
+  {{ $projects := sort (where .Site.RegularPages "Section" "projects") "Params.weight" }}
+  <div class="case-studies">
+    {{ range $projects }}
+    <a class="case-card" href="{{ .RelPermalink }}">
+      <div class="case-img-zone" data-label="{{ .Params.label }}"></div>
+      <span class="case-number">{{ .Params.number }}</span>
+      <span class="case-vertical">{{ .Params.vertical }}</span>
+      <h3 class="case-title">{{ .Title }}</h3>
+      <p class="case-desc">{{ .Params.description }}</p>
+      <div class="case-tags">
+        {{ range .Params.tags }}
+        <span class="case-tag">{{ . }}</span>
+        {{ end }}
+      </div>
+      <span class="case-arrow">↗</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+<!-- ── COLLABORATIONS ─────────────────────────────── -->
+<section id="collaborations">
+  <div class="section-header">
+    <div class="section-label"><span class="section-num-outline">02</span>Collaborations</div>
+    <div class="section-descriptor">A digital garden, not a museum</div>
+  </div>
+
+  <div class="collab-grid">
+    <div class="collab-intro">
+      <div>
+        <p>{{ .Site.Params.collab_intro }}</p>
+        <p class="pull-quote">{{ .Site.Params.collab_quote }}</p>
+      </div>
+    </div>
+
+    <div class="collab-items">
+      {{ range .Site.Params.collaborations }}
+      <a class="collab-item" href="{{ .url | default "#" }}">
+        <div class="collab-dot"{{ with .dot_color }} style="background: {{ . }};"{{ end }}></div>
+        <div class="collab-item-content">
+          <p class="collab-item-label">{{ .label }}</p>
+          <h3 class="collab-item-title">{{ .title }}</h3>
+          <p class="collab-item-desc">{{ .description }}</p>
+        </div>
+        <span class="collab-arrow">↗</span>
+      </a>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<!-- ── PUBLIC SPEAKING ────────────────────────────── -->
+<section id="speaking">
+  <div class="section-header">
+    <div class="section-label"><span class="section-num-outline">03</span>Public speaking</div>
+    <div class="section-descriptor">Conferences, keynotes, workshops</div>
+  </div>
+
+  <div class="speaking-layout">
+    <div class="speaking-sidebar">
+      <p>{{ .Site.Params.speaking_bio }}</p>
+
+      <div style="margin-top: 2rem;">
+        <p class="upcoming-label">Ongoing series</p>
+        {{ range .Site.Params.speaking_series }}
+        <div class="upcoming-item">
+          <div class="upcoming-item-title">{{ .title }}</div>
+          <div class="upcoming-item-role">{{ .role }}</div>
+        </div>
+        {{ end }}
+      </div>
+    </div>
+
+    <div class="speaking-list">
+      {{ range .Site.Params.speaking_years }}
+      <div class="speaking-year">
+        <span class="year-label">{{ .year }}</span>
+        <div class="year-rule"></div>
+      </div>
+      {{ range .talks }}
+      <div class="talk-row">
+        <div>
+          <div class="talk-title">{{ .title }}</div>
+          <div class="talk-type">{{ .type }}</div>
+        </div>
+        <div class="talk-event">{{ .event }}</div>
+        <div class="talk-location">{{ .location }}</div>
+      </div>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{ partial "footer.html" . }}
+
+{{ end }}

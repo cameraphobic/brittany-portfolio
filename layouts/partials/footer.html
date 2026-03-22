@@ -1,0 +1,56 @@
+<footer id="footer">
+  <div class="footer-col">
+    <p class="footer-col-label">About</p>
+    <p class="footer-bio">{{ .Site.Params.footer_bio }}</p>
+    <ul class="footer-links">
+      {{ range .Site.Params.footer_links }}
+      <li><a href="{{ .url }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .label }}</a></li>
+      {{ end }}
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <p class="footer-col-label">Currently reading</p>
+    <div class="footer-books">
+      {{ range .Site.Params.reading }}
+      <div class="book-item">
+        <div class="book-cover-placeholder">cover</div>
+        <div class="book-meta">
+          <div class="book-title">{{ .title }}</div>
+          <div class="book-author">{{ .author }}</div>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="footer-col">
+    <p class="footer-col-label">Let's connect</p>
+    <p class="footer-cta">{{ .Site.Params.footer_cta_intro | safeHTML }}</p>
+    <ul class="footer-cta-list">
+      {{ range .Site.Params.footer_cta_items }}
+      <li><strong>{{ .heading }}</strong>{{ .body }}</li>
+      {{ end }}
+    </ul>
+  </div>
+
+  <!-- Instructions for use strip -->
+  <div style="grid-column:1/-1; border-top:0.5px solid #2A2926; padding:1.5rem 3rem; display:grid; grid-template-columns:1fr auto; align-items:center; gap:2rem;">
+    <div style="display:flex; flex-direction:column; gap:0.5rem;">
+      <span style="font-family:'IBM Plex Mono',monospace; font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:#4A4844;">Instructions for use</span>
+      <span style="font-family:'Cormorant Garamond',Georgia,serif; font-size:0.95rem; font-style:italic; color:#8A8682;">"Your portfolio is not a museum, it's a sales tool." &nbsp;<span style="color:#8B5E3C; font-style:normal;">Also me:</span> "It's a digital garden."</span>
+    </div>
+    <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" fill="none" style="width:46px; opacity:0.35; flex-shrink:0;">
+      <path d="M29 20 C26 12, 16 8, 11 13 C6 18, 12 27, 22 23 C26 21, 28 20, 29 20Z" stroke="#8B5E3C" stroke-width="1" stroke-linecap="round"/>
+      <path d="M29 20 C27 23, 18 29, 15 26 C12 23, 16 18, 22 20 C26 21, 28 20, 29 20Z" stroke="#8B5E3C" stroke-width="1" stroke-linecap="round"/>
+      <path d="M31 20 C34 12, 44 8, 49 13 C54 18, 48 27, 38 23 C34 21, 32 20, 31 20Z" stroke="#8B5E3C" stroke-width="1" stroke-linecap="round"/>
+      <path d="M31 20 C33 23, 42 29, 45 26 C48 23, 44 18, 38 20 C34 21, 32 20, 31 20Z" stroke="#8B5E3C" stroke-width="1" stroke-linecap="round"/>
+      <path d="M30 16 C29.5 17.5, 29.5 19, 30 20 C30.5 21, 30 23, 30 25" stroke="#8B5E3C" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+    </svg>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-bottom-name">{{ .Site.Params.author }}</p>
+    <p class="footer-bottom-copy">© {{ now.Format "2006" }} All rights reserved</p>
+  </div>
+</footer>

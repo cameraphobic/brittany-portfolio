@@ -1,0 +1,8 @@
+name = "brittany-portfolio"
+license = "MIT"
+description = "Custom portfolio theme for Brittany Roberts"
+homepage = "https://brittanyroberts.design"
+min_version = "0.110.0"
+
+[author]
+  name = "Brittany Roberts"

@@ -1,0 +1,359 @@
+{{ define "main" }}
+
+<style>
+  /* ── CASE STUDY PAGE ─────────────────────────────── */
+
+  .cs-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 52vh;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .cs-header-left {
+    padding: 5rem 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 0.5px solid var(--rule);
+  }
+
+  .cs-back {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .cs-back:hover { color: var(--accent); }
+
+  .cs-number {
+    font-family: var(--mono);
+    font-size: 5rem;
+    font-weight: 500;
+    color: var(--rule);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin: auto 0;
+  }
+
+  .cs-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .cs-vertical {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .cs-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+
+  .cs-title em { font-style: italic; color: var(--accent); }
+
+  .cs-header-right {
+    padding: 5rem 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .cs-desc {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--ink-light);
+    font-weight: 300;
+    max-width: 44ch;
+  }
+
+  .cs-img-zone {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #1A1C1E;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+    background-image: radial-gradient(circle, #2E3035 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-color: #1A1C1E;
+    flex: 1;
+  }
+
+  .cs-img-zone::before {
+    content: attr(data-label);
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #4A5060;
+  }
+
+  .cs-img-zone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(10, 12, 16, 0.5) 100%);
+  }
+
+  .cs-tags {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .cs-tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+    background: rgba(46, 85, 64, 0.08);
+    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+    border: 0.5px solid rgba(46, 85, 64, 0.2);
+  }
+
+  /* ── BODY CONTENT ────────────────────────────────── */
+
+  .cs-body {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .cs-sidebar {
+    padding: 4rem 3rem;
+    border-right: 0.5px solid var(--rule);
+    position: sticky;
+    top: 4rem;
+    height: fit-content;
+  }
+
+  .cs-sidebar-label {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .cs-content {
+    padding: 4rem 4rem 6rem;
+    max-width: 75ch;
+  }
+
+  .cs-content h2 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin: 3.5rem 0 1.2rem;
+    padding-top: 3.5rem;
+    border-top: 0.5px solid var(--rule);
+  }
+
+  .cs-content h2:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+
+  .cs-content h3 {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.5rem 0 0.8rem;
+  }
+
+  .cs-content h4 {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink-light);
+    margin: 1.5rem 0 0.6rem;
+  }
+
+  .cs-content p {
+    font-size: 1rem;
+    line-height: 1.78;
+    color: var(--ink-light);
+    margin-bottom: 1.2rem;
+    font-weight: 300;
+  }
+
+  .cs-content ul, .cs-content ol {
+    margin: 0.8rem 0 1.2rem 1.5rem;
+  }
+
+  .cs-content li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--ink-light);
+    font-weight: 300;
+    margin-bottom: 0.3rem;
+  }
+
+  .cs-content blockquote {
+    margin: 2rem 0;
+    padding: 1.2rem 1.5rem;
+    border-left: 2px solid var(--accent);
+    background: rgba(46, 85, 64, 0.04);
+  }
+
+  .cs-content blockquote p {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--ink);
+    margin-bottom: 0;
+  }
+
+  .cs-content a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cs-content hr {
+    border: none;
+    border-top: 0.5px solid var(--rule);
+    margin: 3rem 0;
+  }
+
+  .cs-content strong { font-weight: 500; color: var(--ink); }
+
+  /* ── NEXT CASE ───────────────────────────────────── */
+  .cs-next {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .cs-next-label {
+    padding: 2.5rem 3rem;
+    border-right: 0.5px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+  }
+
+  .cs-next-link {
+    padding: 2.5rem 3rem;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+
+  .cs-next-link:hover { background: var(--card-bg); }
+
+  .cs-next-title {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--ink);
+  }
+
+  .cs-next-arrow {
+    font-size: 1.5rem;
+    color: var(--rule);
+    transition: all 0.2s;
+  }
+
+  .cs-next-link:hover .cs-next-arrow {
+    color: var(--accent);
+    transform: translate(4px, -4px);
+  }
+
+  @media (max-width: 900px) {
+    .cs-header { grid-template-columns: 1fr; }
+    .cs-header-left { border-right: none; border-bottom: 0.5px solid var(--rule); padding: 3rem 1.5rem; }
+    .cs-header-right { padding: 2.5rem 1.5rem; }
+    .cs-body { grid-template-columns: 1fr; }
+    .cs-sidebar { display: none; }
+    .cs-content { padding: 3rem 1.5rem; }
+    .cs-next { grid-template-columns: 1fr; }
+    .cs-next-label { border-right: none; border-bottom: 0.5px solid var(--rule); }
+  }
+</style>
+
+<!-- ── HEADER ─────────────────────────────────────── -->
+<article>
+  <div class="cs-header">
+    <div class="cs-header-left">
+      <a class="cs-back" href="{{ "/" | relURL }}">← Back to portfolio</a>
+      <span class="cs-number">{{ .Params.number | default "—" }}</span>
+      <div class="cs-meta">
+        <span class="cs-vertical">{{ .Params.vertical }}</span>
+        <h1 class="cs-title">{{ .Title }}</h1>
+      </div>
+    </div>
+
+    <div class="cs-header-right">
+      <p class="cs-desc">{{ .Params.description }}</p>
+      <div class="cs-img-zone" data-label="{{ .Params.label }}"></div>
+      <div class="cs-tags">
+        {{ range .Params.tags }}
+        <span class="cs-tag">{{ . }}</span>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BODY ─────────────────────────────────────── -->
+  <div class="cs-body">
+    <div class="cs-sidebar">
+      <p class="cs-sidebar-label">// Case study</p>
+      <p style="font-family:var(--mono); font-size:0.68rem; color:var(--ink-muted); line-height:1.6;">{{ .Params.vertical }}</p>
+    </div>
+    <div class="cs-content">
+      {{ .Content }}
+    </div>
+  </div>
+
+  <!-- ── NEXT CASE ─────────────────────────────────── -->
+  {{ $projects := sort (where .Site.RegularPages "Section" "projects") "Params.weight" }}
+  {{ $currentWeight := .Params.weight | default 0 }}
+  {{ range $projects }}
+    {{ if gt (.Params.weight | default 0) $currentWeight }}
+    <div class="cs-next">
+      <div class="cs-next-label">Next case study</div>
+      <a class="cs-next-link" href="{{ .RelPermalink }}">
+        <span class="cs-next-title">{{ .Title }}</span>
+        <span class="cs-next-arrow">↗</span>
+      </a>
+    </div>
+    {{ break }}
+    {{ end }}
+  {{ end }}
+
+</article>
+
+{{ partial "footer.html" . }}
+
+{{ end }}
