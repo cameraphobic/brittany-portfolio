@@ -4,23 +4,21 @@
   /* ── CASE STUDY PAGE ─────────────────────────────── */
 
   .cs-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 52vh;
     border-bottom: 0.5px solid var(--rule);
   }
 
-  .cs-header-left {
-    padding: 5rem 3rem 4rem;
+  /* Top bar: back link + vertical label */
+  .cs-header-bar {
     display: flex;
-    flex-direction: column;
+    align-items: center;
     justify-content: space-between;
-    border-right: 0.5px solid var(--rule);
+    padding: 0.9rem 3rem;
+    border-bottom: 0.5px solid var(--rule);
   }
 
   .cs-back {
     font-family: var(--mono);
-    font-size: 0.65rem;
+    font-size: 0.62rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -30,22 +28,6 @@
 
   .cs-back:hover { color: var(--accent); }
 
-  .cs-number {
-    font-family: var(--mono);
-    font-size: 5rem;
-    font-weight: 500;
-    color: var(--rule);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin: auto 0;
-  }
-
-  .cs-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
   .cs-vertical {
     font-family: var(--mono);
     font-size: 0.62rem;
@@ -54,30 +36,65 @@
     color: var(--ink-muted);
   }
 
+  /* Number + title row */
+  .cs-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding: 2.5rem 3rem 2rem;
+  }
+
+  .cs-number {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 400;
+    color: transparent;
+    -webkit-text-stroke: 0.5px var(--rule);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
   .cs-title {
     font-family: var(--serif);
-    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
     font-weight: 300;
-    line-height: 1.1;
+    line-height: 1.05;
     color: var(--ink);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
   }
 
   .cs-title em { font-style: italic; color: var(--accent); }
 
+  /* Rule between title and image */
+  .cs-header-rule {
+    height: 0.5px;
+    background: var(--rule);
+    margin: 0 3rem;
+  }
+
+  /* Image + description side by side */
+  .cs-header-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    padding: 2rem 3rem 3rem;
+    gap: 3rem;
+    align-items: start;
+  }
+
   .cs-header-right {
-    padding: 5rem 3rem 4rem;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
+    padding-top: 0.5rem;
   }
 
   .cs-desc {
-    font-size: 1.1rem;
-    line-height: 1.75;
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    line-height: 1.7;
     color: var(--ink-light);
     font-weight: 300;
-    max-width: 44ch;
   }
 
   .cs-img-zone {
@@ -243,7 +260,7 @@
   /* ── NEXT CASE ───────────────────────────────────── */
   .cs-next {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(120px, 18%) 1fr;
     border-bottom: 0.5px solid var(--rule);
   }
 
@@ -251,7 +268,7 @@
     padding: 2.5rem 3rem;
     border-right: 0.5px solid var(--rule);
     font-family: var(--mono);
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -274,14 +291,16 @@
 
   .cs-next-title {
     font-family: var(--serif);
-    font-size: 1.4rem;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
     font-weight: 300;
     color: var(--ink);
+    letter-spacing: -0.01em;
   }
 
   .cs-next-arrow {
     font-size: 1.5rem;
     color: var(--rule);
+    flex-shrink: 0;
     transition: all 0.2s;
   }
 
@@ -291,38 +310,51 @@
   }
 
   @media (max-width: 900px) {
-    .cs-header { grid-template-columns: 1fr; }
-    .cs-header-left { border-right: none; border-bottom: 0.5px solid var(--rule); padding: 3rem 1.5rem; }
-    .cs-header-right { padding: 2.5rem 1.5rem; }
+    .cs-header-bar { padding: 0.8rem 1.5rem; }
+    .cs-title-row { padding: 2rem 1.5rem 1.5rem; gap: 1rem; }
+    .cs-header-rule { margin: 0 1.5rem; }
+    .cs-header-content { grid-template-columns: 1fr; padding: 1.5rem; gap: 1.5rem; }
     .cs-body { grid-template-columns: 1fr; }
     .cs-sidebar { display: none; }
     .cs-content { padding: 3rem 1.5rem; }
     .cs-next { grid-template-columns: 1fr; }
-    .cs-next-label { border-right: none; border-bottom: 0.5px solid var(--rule); }
+    .cs-next-label { border-right: none; border-bottom: 0.5px solid var(--rule); padding: 1.5rem; }
+    .cs-next-link { padding: 1.5rem; }
   }
 </style>
 
 <!-- ── HEADER ─────────────────────────────────────── -->
 <article>
   <div class="cs-header">
-    <div class="cs-header-left">
+
+    <!-- Top bar: back link + vertical label -->
+    <div class="cs-header-bar">
       <a class="cs-back" href="{{ "/" | relURL }}">← Back to portfolio</a>
+      <span class="cs-vertical">{{ .Params.vertical }}</span>
+    </div>
+
+    <!-- Number + title -->
+    <div class="cs-title-row">
       <span class="cs-number">{{ .Params.number | default "—" }}</span>
-      <div class="cs-meta">
-        <span class="cs-vertical">{{ .Params.vertical }}</span>
-        <h1 class="cs-title">{{ .Title }}</h1>
+      <h1 class="cs-title">{{ .Title }}</h1>
+    </div>
+
+    <!-- Rule -->
+    <div class="cs-header-rule"></div>
+
+    <!-- Image left, description + tags right -->
+    <div class="cs-header-content">
+      <div class="cs-img-zone" data-label="{{ .Params.label }}"></div>
+      <div class="cs-header-right">
+        <p class="cs-desc">{{ .Params.description }}</p>
+        <div class="cs-tags">
+          {{ range .Params.tags }}
+          <span class="cs-tag">{{ . }}</span>
+          {{ end }}
+        </div>
       </div>
     </div>
 
-    <div class="cs-header-right">
-      <p class="cs-desc">{{ .Params.description }}</p>
-      <div class="cs-img-zone" data-label="{{ .Params.label }}"></div>
-      <div class="cs-tags">
-        {{ range .Params.tags }}
-        <span class="cs-tag">{{ . }}</span>
-        {{ end }}
-      </div>
-    </div>
   </div>
 
   <!-- ── BODY ─────────────────────────────────────── -->

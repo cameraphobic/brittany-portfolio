@@ -17,7 +17,6 @@
         <circle cx="70" cy="15" r="1.5" fill="currentColor" opacity="0.7"/>
       </svg>
       <h1 class="hero-headline">{{ .Site.Params.hero_headline_l1 | safeHTML }}<br><em>{{ .Site.Params.hero_headline_em }}</em></h1>
-      <p class="hero-sub">{{ .Site.Params.hero_sub }}</p>
     </div>
 
     <div class="hero-right">
@@ -160,40 +159,34 @@
   </div>
 
   <div class="speaking-layout">
-    <div class="speaking-sidebar">
-      <p>{{ .Site.Params.speaking_bio }}</p>
 
-      <div style="margin-top: 2rem;">
-        <p class="upcoming-label">Ongoing series</p>
-        {{ range .Site.Params.speaking_series }}
-        <div class="upcoming-item">
-          <div class="upcoming-item-title">{{ .title }}</div>
-          <div class="upcoming-item-role">{{ .role }}</div>
+    <!-- Talks by year -->
+    <div class="speaking-list">
+      {{ range .Site.Params.speaking_years }}
+      <div class="speaking-year-group">
+        <div class="speaking-year">
+          <span class="year-label">{{ .year }}</span>
+          <div class="year-rule"></div>
+        </div>
+        {{ range .talks }}
+        <div class="talk-row">
+          <div class="talk-img"></div>
+          <div class="talk-title-block">
+            <div class="talk-title">{{ .title }}</div>
+            <span class="talk-type">{{ .type }}</span>
+          </div>
+          <div class="talk-event">{{ .event }}</div>
+          <div class="talk-location">{{ .location }}</div>
         </div>
         {{ end }}
       </div>
+      {{ end }}
     </div>
 
-    <div class="speaking-list">
-      {{ range .Site.Params.speaking_years }}
-      <div class="speaking-year">
-        <span class="year-label">{{ .year }}</span>
-        <div class="year-rule"></div>
-      </div>
-      {{ range .talks }}
-      <div class="talk-row">
-        <div>
-          <div class="talk-title">{{ .title }}</div>
-          <div class="talk-type">{{ .type }}</div>
-        </div>
-        <div class="talk-event">{{ .event }}</div>
-        <div class="talk-location">{{ .location }}</div>
-      </div>
-      {{ end }}
-      {{ end }}
-    </div>
   </div>
 </section>
+
+{{ partial "cat-footer.html" . }}
 
 {{ partial "footer.html" . }}
 
