@@ -179,10 +179,9 @@
 
   .hero-svg {
     width: 100%;
-    max-width: 520px;
+    max-width: 100%;
     height: auto;
     display: block;
-    flex: 1;
   }
 
   .hero-stats {
